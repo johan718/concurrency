@@ -10,18 +10,19 @@ using std::thread;
 
 struct func 
 {
+    const uint32_t COUNT = 10'000'000;
     int i;
     func(int i_) : i(i_) {}
 
     void operator() () const
     {
-        for (uint32_t j = 0; j < 1'000'000; ++j)
-            // cout << i << ": " << j << '\n';
+        for (uint32_t j = 0; j < COUNT; ++j)
+        {
             // Use osyncstream to ensure that the output from different threads does not interleave
-            if (j % 1'000 == 0)
+            if (j == COUNT - 1)
                 std::osyncstream(std::cout) << i << ": " << j << '\n';
+        }
 
-        // cout << endl;
-        std::osyncstream(std::cout) << i << ": done" << endl;
+        std::osyncstream(std::cout) << i << ": done\n";
     }
 };
