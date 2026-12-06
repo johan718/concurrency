@@ -20,9 +20,9 @@ struct func
         {
             // Use osyncstream to ensure that the output from different threads does not interleave
             if (j == COUNT - 1)
-                std::osyncstream(std::cout) << i << ": " << j << '\n';
+                std::osyncstream(std::cout) << "thread " << i  << ": count = " << j << '\n';
         }
 
-        std::osyncstream(std::cout) << i << ": done\n";
+        std::osyncstream(std::cout) << "thread " << i << ", ID " << std::this_thread::get_id() << ": completed\n";
     }
 };
